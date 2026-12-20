@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGNALIQ | Find better internet on campus</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a class="brand" href="#home">SIGNALIQ</a>
+<nav><a href="#test">Test</a><a href="#map-section">Map</a><a href="#compare">Compare</a><a href="#admin" class="admin-only" hidden>Admin</a>
+<span id="user"></span><button id="logout" class="small">Log out</button></nav></header>
+<main>
+<section id="home" class="hero">
+  <div><h1>Know where the internet actually works.</h1>
+  <p>Test your connection, see every spot on the map and walk to a better one.</p>
+  <a class="button" href="#test">Test my connection</a></div>
+  <div class="best"><p id="best-label">Best spot right now</p><h2 id="best-name">Loading</h2><p id="best-detail"></p></div>
+</section>
+<section class="steps">
+  <div><h3>Measure</h3><p>Download, upload, ping and jitter from your browser.</p></div>
+  <div><h3>Score</h3><p>Recent readings count more, so results stay current.</p></div>
+  <div><h3>Move</h3><p>Compare spots and pick the stronger one.</p></div>
+</section>
+<section id="test"><h2>Test your connection</h2>
+  <div class="row"><select id="location" aria-label="Location"></select>
+  <button id="locate">Nearest spot to me</button><button id="run">Start test</button></div>
+  <div class="metrics" id="metrics"></div><p class="status" role="status"></p>
+  <form id="report-form" class="row"><select name="rating" aria-label="Rating"><option value="5">Excellent</option><option value="4">Good</option><option value="3">Okay</option><option value="2">Poor</option><option value="1">Unusable</option></select>
+  <input name="comment" placeholder="What did you notice?" maxlength="300"><button>Send report</button></form>
+</section>
+<section id="map-section"><h2>Connectivity map</h2>
+  <form id="search-form" class="row"><input name="q" placeholder="Search a place to put the pin there" required minlength="3"><button>Search</button></form>
+  <div id="results" class="row"></div>
+  <div id="map"></div>
+  <p class="legend"><i style="background:#188a4b"></i>Good <i style="background:#d99a00"></i>Moderate <i style="background:#c73535"></i>Weak <i style="background:#777"></i>No data. Click the map or drag the blue pin to the exact place.</p>
+  <form id="add-form" class="row"><input name="name" placeholder="Spot name, e.g. Library" required minlength="2" maxlength="60"><button>Add spot at pin</button><button type="button" id="gps">Put pin at my GPS</button></form>
+  <form id="coords-form" class="row"><input name="coords" placeholder="Paste coordinates from Google Maps, e.g. 30.5301, 72.6923" required><button>Put pin there</button></form>
+  <p class="status" role="status"></p><div id="cards" class="cards"></div></section>
+<section id="compare"><h2>Compare two spots</h2>
+  <div class="row"><select id="first" aria-label="First spot"></select><select id="second" aria-label="Second spot"></select></div>
+  <div id="comparison"></div></section>
+<section id="admin" class="admin-only" hidden><h2>Admin dashboard</h2>
+  <h3>Average download by day (Mbps)</h3><canvas id="trend"></canvas>
+  <h3>Weak spots</h3><p id="weak"></p><h3>Reports</h3><div id="reports" class="scroll"></div><h3>Recent measurements</h3><div id="recent" class="scroll"></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body></html>
