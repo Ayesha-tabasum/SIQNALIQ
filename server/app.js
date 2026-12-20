@@ -8,10 +8,11 @@ function createApp() {
   const app = express();
  const cors = require("cors");
 
-const allowedOrigins = [           
- "http://localhost:5173",
+const allowedOrigins = [
+  "http://localhost:5173",
   "https://signaliq-network-monitor.vercel.app",
-  "https://signaliq-hackathon-2026.vercel.app"
+  "https://signaliq-hackathon-2026.vercel.app",
+  "https://signaliq-hackathon-2026-jbb51fti1-its-bilal-dev.vercel.app"
 ];
 
 app.use(cors({
