@@ -6,34 +6,18 @@ const frontend = path.join(__dirname, "..", "frontend");
 
 function createApp() {
   const app = express();
- app.use((req, res, next) => {
-  const allowedOrigins = [
-    "https://signaliq-beryl.vercel.app",
-    "https://siqnaliq-frontend-ejpzg6sar-its-bilal-dev.vercel.app"
-  ];
+ const cors = require("cors");
 
-  const origin = req.headers.origin;
+const allowedOrigins = [
+  "https://signaliq-network-monitor.vercel.app"
+];
 
-  if (allowedOrigins.includes(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Access-Control-Allow-Credentials", "true");
-    res.setHeader(
-      "Access-Control-Allow-Methods",
-      "GET, POST, PUT, PATCH, DELETE, OPTIONS"
-    );
-    res.setHeader(
-      "Access-Control-Allow-Headers",
-      "Content-Type, Authorization"
-    );
-    res.setHeader("Vary", "Origin");
-  }
-
-  if (req.method === "OPTIONS") {
-    return res.sendStatus(204);
-  }
-
-  next();
-});
+app.use(cors({
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
+}));
   app.disable("x-powered-by");
   app.use((req, res, next) => {
     res.set({ "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "strict-origin-when-cross-origin" });
