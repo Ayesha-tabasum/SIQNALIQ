@@ -6,14 +6,25 @@ const frontend = path.join(__dirname, "..", "frontend");
 
 function createApp() {
   const app = express();
-  app.use((req, res, next) => {
+ app.use((req, res, next) => {
+  const allowedOrigins = [
+    "https://signaliq-beryl.vercel.app",
+    "https://siqnaliq-frontend-ejpzg6sar-its-bilal-dev.vercel.app"
+  ];
+
   const origin = req.headers.origin;
 
-  if (origin === "https://signaliq-beryl.vercel.app") {
+  if (allowedOrigins.includes(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Access-Control-Allow-Credentials", "true");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.setHeader(
+      "Access-Control-Allow-Methods",
+      "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    );
+    res.setHeader(
+      "Access-Control-Allow-Headers",
+      "Content-Type, Authorization"
+    );
     res.setHeader("Vary", "Origin");
   }
 
