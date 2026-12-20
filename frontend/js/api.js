@@ -3,6 +3,7 @@ const API_URL = "https://siqnaliq-production-9bf50a64.up.railway.app";
 export async function api(path, body, method = body ? "POST" : "GET") {
   const response = await fetch(API_URL + "/api" + path, {
     method,
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
   });
