@@ -21,9 +21,20 @@ function requireAdmin(req, res, next) {
 
 function startSession(res, user) {
   const token = jwt.sign({ id: user._id, name: user.name, role: user.role }, jwtSecret, { expiresIn: "7d" });
-  res.cookie(COOKIE, token, { httpOnly: true, sameSite: "strict", secure: production, maxAge: WEEK });
+ res.cookie(COOKIE, token, {
+  httpOnly: true,
+  sameSite: "none",
+  secure: true,
+  path: "/",
+  maxAge: WEEK
+});
 }
 
-const endSession = (res) => res.clearCookie(COOKIE);
+const endSession = (res) => res.clearCookie(COOKIE, {
+  httpOnly: true,
+  sameSite: "none",
+  secure: true,
+  path: "/"
+});
 
 module.exports = { readUser, requireAuth, requireAdmin, startSession, endSession };
