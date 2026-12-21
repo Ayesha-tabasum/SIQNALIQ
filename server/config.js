@@ -11,7 +11,7 @@ if (!process.env.JWT_SECRET) {
 }
 
 module.exports = {
-  mongoUri: process.env.MONGO_URL || "mongodb://127.0.0.1:27017",
+  mongoUri: process.env.MONGO_URI || "mongodb://127.0.0.1:27017",
   dbName: process.env.DB_NAME || "signaliq",
   port: Number(process.env.PORT) || 8000,
   jwtSecret: process.env.JWT_SECRET,
