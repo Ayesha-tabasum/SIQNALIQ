@@ -1,4 +1,4 @@
-const API_URL = "https://siqnaliq-production-9bf50a64.up.railway.app";
+const API_URL = "signaliq-production.up.railway.app";
 
 export async function api(path, body, method = body ? "POST" : "GET") {
   const response = await fetch(API_URL + "/api" + path, {
