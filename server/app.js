@@ -11,6 +11,7 @@ function createApp() {
 const allowedOrigins = [
   "http://localhost:5173",
    "https://signaliq-hackathon-2026.vercel.app",
+  "https://signaliq-network-monitor.vercel.app"
 ];
 
 app.use(cors({
